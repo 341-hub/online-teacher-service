@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hncu.onlineteach.mapper.CommentsMapper">
+
+    <select id="pageQuery" resultType="com.hncu.onlineteach.pojo.vo.CommentVO">
+
+        select c.id, u.id user_id,u.username,c2.id course_id,c2.name courseName,c.content,c.create_time
+        from comments c join users u on c.user_id = u.id join course c2 on c.course_id  = c2.id
+        <where>
+            <if test="userId != null and userId != 0">
+                and c.user_id = #{userId}
+            </if>
+            <if test="courseId != null and courseId != 0">
+                and c.course_id = #{courseId}
+            </if>
+        </where>
+        limit #{offset},#{pageSize}
+
+    </select>
+</mapper>

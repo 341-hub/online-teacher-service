@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hncu.onlineteach.mapper.ChooseCourseMapper">
+
+    <select id="pageQuery" resultType="com.hncu.onlineteach.pojo.vo.ChooseCourseVO">
+
+        select ch.id, ch.create_time,u.id user_id, u.username,
+               co.id course_id, co.name course_name,co.description,co.img course_image
+        from choose_course ch  join course co on ch.course_id = co.id join users u on ch.user_id = u.id
+        <where>
+            <if test="courseId != null and courseId != 0">
+                ch.course_id = #{courseId}
+            </if>
+            <if test="userId != null and userId != 0">
+                ch.user_id = #{userId}
+            </if>
+        </where>
+        limit #{offset},#{pageSize}
+
+
+    </select>
+</mapper>

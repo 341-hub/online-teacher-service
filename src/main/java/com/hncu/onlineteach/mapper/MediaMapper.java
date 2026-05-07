@@ -1,0 +1,18 @@
+package com.hncu.onlineteach.mapper;
+
+import com.hncu.onlineteach.pojo.entity.Media;
+import com.baomidou.mybatisplus.core.mapper.BaseMapper;
+import org.apache.ibatis.annotations.Mapper;
+
+/**
+ * <p>
+ *  Mapper 接口
+ * </p>
+ *
+ * @author luo
+ * @since 2026-01-19
+ */
+@Mapper
+public interface MediaMapper extends BaseMapper<Media> {
+
+}

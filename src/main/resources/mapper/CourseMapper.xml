@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hncu.onlineteach.mapper.CourseMapper">
+
+    <select id="selectCourseDetailById" resultType="com.hncu.onlineteach.pojo.vo.CourseDetailVO"
+            parameterType="java.lang.Integer">
+
+        select c.id,c.name,c.img,c.description,c.price,c.phone,u.id create_by,u.username,c.create_time,c.update_time,c.status
+        from course c join users u on c.create_by = u.id
+        where c.id = #{id}
+
+
+
+     </select>
+    <select id="pageQuery" resultType="com.hncu.onlineteach.pojo.vo.CourseDetailVO">
+        select c.id, c.name, c.img, c.description, c.price, c.phone, c.create_time, c.update_time,c.status,
+        u.id as create_by, u.username, g.id as type_id, g.name as type
+        from course c
+        join users u on c.create_by = u.id
+        join category g on c.type_id = g.id
+        <where>
+            <!-- 修复点 1: LIKE 模糊查询，使用 concat 拼接通配符 -->
+            <if test="name != null and name != ''">
+                AND c.name LIKE CONCAT('%', #{name}, '%')
+            </if>
+
+            <!-- 修复点 2: 修正判断条件，将 name != 0 改为 typeId != 0 -->
+            <if test="typeId != null and typeId != 0">
+                AND c.type_id = #{typeId}
+            </if>
+        </where>
+
+        <!-- 修复点 3: 去掉 LIMIT 的括号 -->
+        <!-- 假设 offset 是已经计算好的偏移量 (pageIndex-1)*pageSize -->
+        <!-- 如果你的参数名叫 pageIndex 且代表页码，建议在 Java 层算好 offset 再传过来，或者在这里用 ${(pageIndex-1)*pageSize} (不推荐用$防止注入，最好Java层算) -->
+        limit #{offset}, #{pageSize}
+    </select>
+    <select id="selectRecordTotal" resultType="java.lang.Long">
+        select count(*) total
+        from course c
+        join users u on c.create_by = u.id
+        join category g on c.type_id = g.id
+        <where>
+            <if test="name != null and name != ''">
+                AND c.name LIKE CONCAT('%', #{name}, '%')
+            </if>
+
+            <if test="typeId != null and typeId != 0">
+                AND c.type_id = #{typeId}
+            </if>
+        </where>
+
+    </select>
+    <select id="pageQueryByUserId" resultType="com.hncu.onlineteach.pojo.vo.CourseDetailVO">
+        select c.id, c.name, c.img, c.description, c.price, c.phone, c.create_time, c.update_time,c.status,
+        u.id as create_by, u.username, g.id as type_id, g.name as type
+        from course c
+        join users u on c.create_by = u.id
+        join category g on c.type_id = g.id
+        <where>
+            <!-- 修复点 1: LIKE 模糊查询，使用 concat 拼接通配符 -->
+            <if test="name != null and name != ''">
+                AND c.name LIKE CONCAT('%', #{name}, '%')
+            </if>
+
+            <!-- 修复点 2: 修正判断条件，将 name != 0 改为 typeId != 0 -->
+            <if test="typeId != null and typeId != 0">
+                AND c.type_id = #{typeId}
+            </if>
+            AND create_by = #{userId}
+        </where>
+
+        <!-- 修复点 3: 去掉 LIMIT 的括号 -->
+        <!-- 假设 offset 是已经计算好的偏移量 (pageIndex-1)*pageSize -->
+        <!-- 如果你的参数名叫 pageIndex 且代表页码，建议在 Java 层算好 offset 再传过来，或者在这里用 ${(pageIndex-1)*pageSize} (不推荐用$防止注入，最好Java层算) -->
+        limit #{offset}, #{pageSize}
+
+
+    </select>
+    <select id="countTotal" resultType="java.lang.Integer">
+        select count(*) total
+        from course c
+        join users u on c.create_by = u.id
+        join category g on c.type_id = g.id
+        <where>
+
+        <if test="name != null and name != ''">
+            AND c.name LIKE CONCAT('%', #{name}, '%')
+        </if>
+
+        <if test="typeId != null and typeId != 0">
+            AND c.type_id = #{typeId}
+        </if>
+        AND create_by = #{userId}
+
+        </where>
+        limit #{offset}, #{pageSize}
+
+    </select>
+</mapper>

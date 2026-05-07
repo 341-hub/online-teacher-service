@@ -1,0 +1,78 @@
+server:
+  port: 10700
+spring:
+  application:
+    name: online-teach
+  ai:
+    openai:
+      api-key: ${DASHSCOPE_API_KEY}
+      base-url: https://dashscope.aliyuncs.com/compatible-mode
+      chat:
+        options:
+          temperature: 0
+          model: qwen3-max
+
+    chat:
+      memory:
+        repository:
+          jdbc:
+            initialize-schema: never
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/online_teach?useSSL=false&allowPublicKeyRetrieval=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai
+    username: root
+    password: 123456
+
+
+  servlet:
+    multipart:
+      # 单个文件最大大小（
+      max-file-size: 5GB
+      # 单次请求最大文件大小
+      max-request-size: 5GB
+      # 是否启用文件上传
+      enabled: true
+
+alipay:
+  appId: 2021000147654168
+  merchantPrivateKey: ${ALIPAY_MERCHANT_PRIVATE_KEY}
+  alipayPublicKey: ${ALIPAY_ALIPAY_PUBLIC_KEY}
+  notifyUrl: ${NOTIFY_URL:http://b66d7ad3.natappfree.cc/alipay/notify}
+  returnUrl: ${RETURN_URL:http://localhost:5173/course}
+  signType: RSA2
+  charset: UTF-8
+  # 我的支付宝网关地址
+  gatewayUrl: https://openapi-sandbox.dl.alipaydev.com/gateway.do
+
+logging:
+  level:
+    org.springframework.ai: DEBUG
+    reactor.core: DEBUG
+    com.hncu.onlineteach: DEBUG
+mybatis-plus:
+  mapper-locations: classpath*:mapper/**/*.xml  # 匹配 XML 文件路径
+  type-aliases-package: com.hncu.onlineteach.pojo.entity  # 实体类包路径
+  global-config:
+    db-config:
+      update-strategy: not_empty
+
+
+
+springdoc:
+  swagger-ui:
+    enabled: true  # 默认就是 true
+    path: /swagger-ui.html
+    tags-sorter: alpha
+    operations-sorter: alpha
+  api-docs:
+    enabled: true
+    path: /v3/api-docs
+  group-configs:
+    - group: 'default'
+      paths-to-match: '/**'
+      packages-to-scan: com.hncu.onlineteach.controller
+# knife4j的增强配置，不需要增强可以不配
+knife4j:
+  enable: false
+  setting:
+    language: zh_cn

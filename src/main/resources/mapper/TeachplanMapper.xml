@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hncu.onlineteach.mapper.TeachplanMapper">
+
+    <select id="selectByCourseId" resultType="com.hncu.onlineteach.pojo.vo.TeachplanVO"
+            parameterType="java.lang.Integer">
+     select t.id,t.title,t.detail,t.parent_id,t.course_id,t.create_time,t.update_time,p.media_id
+     from teachplan t left join plan_media p on t.id = p.plan_id
+     where course_id = #{courseId}
+
+
+    </select>
+</mapper>

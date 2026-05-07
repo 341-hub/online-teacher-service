@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hncu.onlineteach.mapper.RoleAuthMapper">
+
+    <select id="selectAll" resultType="com.hncu.onlineteach.pojo.vo.RoleAuthVO">
+
+        select ra.id,r.id role_id, r.role , o.id oauth_id, o.auth oauth
+        from role_auth ra join roles r on ra.role_id = r.id join oauth o on ra.oauth_id = o.id
+
+    </select>
+</mapper>
